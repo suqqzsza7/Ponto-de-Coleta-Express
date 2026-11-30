@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponto de Coleta Express - Google Play</title>
+    <link rel="shortcut icon" href="vecteezy_google-play-store-icon-logo-symbol_22484511.png" type="image/x-icon">
+
+    <style>
+        :root {
+            --primary-color: #0b57cf;
+            --primary-dark: #084298;
+            --text-dark: #202124;
+            --text-gray: #5f6368;
+            --bg-color: #ffffff;
+            --border-color: #e8eaed;
+            --star-color: #0b57cf;
+            --icon-gray: #5f6368;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.5;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 100%;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 32px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            background: var(--bg-color);
+            z-index: 10;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .badge-icon {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--icon-gray);
+            border-radius: 50%;
+            color: var(--icon-gray);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .badge-dot {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: #d93025;
+            color: white;
+            font-size: 9px;
+            font-weight: bold;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-color);
+        }
+
+        .menu-dots {
+            font-size: 20px;
+            color: var(--icon-gray);
+            cursor: pointer;
+            padding-left: 8px;
+        }
+
+        .app-header {
+            display: flex;
+            padding: 8px 16px 16px 16px;
+            gap: 16px;
+        }
+
+        .app-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .app-title-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .app-title {
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .developer {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 2px;
+            cursor: pointer;
+        }
+
+        .in-app-purchases {
+            color: var(--text-gray);
+            font-size: 12px;
+        }
+
+        .stats-row {
+            display: flex;
+            padding: 8px 16px 16px 16px;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .stats-row::-webkit-scrollbar { display: none; }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 90px;
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background-color: var(--border-color);
+        }
+
+        .stat-value {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 24px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: 4px;
+            white-space: nowrap;
+        }
+
+        .class-l {
+            background-color: #01875f;
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+        }
+
+        .action-section {
+            padding: 0 16px 24px 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 24px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:active { background-color: var(--primary-dark); }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .download-container {
+            display: none;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .progress-wrapper {
+            flex-grow: 1;
+        }
+
+        .download-status-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 4px;
+            background-color: #e8eaed;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background-color: var(--primary-color);
+            transition: width 0.3s linear;
+        }
+
+        .cancel-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            flex-shrink: 0;
+        }
+
+        .installed-buttons {
+            display: none;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .media-carousel {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 16px 16px 16px;
+            gap: 12px;
+            scrollbar-width: none;
+        }
+        .media-carousel::-webkit-scrollbar { display: none; }
+
+        .media-item {
+            flex: 0 0 auto;
+            width: 130px;
+            height: 230px;
+            border-radius: 8px;
+            background-color: #f1f3f4;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.06);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .play-icon {
+            width: 42px;
+            height: 42px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            color: #202124;
+            font-size: 18px;
+            padding-left: 3px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            cursor: pointer;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .arrow-forward {
+            color: var(--text-gray);
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+
+        .description {
+            padding: 0 16px;
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.4;
+            max-height: 4.2em;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .description.expanded {
+            max-height: 500px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 16px;
+        }
+
+        .tag-chip {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 6px 12px;
+            font-size: 13px;
+            color: var(--text-dark);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .safety-intro {
+            padding: 0 16px 16px 16px;
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        .safety-card {
+            margin: 0 16px 24px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            display: none;
+        }
+        .safety-card.visible { display: block; }
+
+        .safety-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+        .safety-item:last-of-type { margin-bottom: 0; }
+
+        .safety-icon {
+            font-size: 18px;
+            color: var(--icon-gray);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .safety-text {
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .safety-subtext {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .safety-link {
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 16px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .review-verification {
+            padding: 0 16px;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .rating-overview {
+            display: flex;
+            padding: 16px;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .rating-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .rating-big-number {
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .rating-stars-total {
+            color: var(--star-color);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .rating-total-count {
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+
+        .rating-bars {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .rating-bar-row span {
+            width: 12px;
+            text-align: center;
+            margin-right: 8px;
+            color: var(--text-gray);
+        }
+
+        .bar-bg {
+            flex-grow: 1;
+            height: 8px;
+            background-color: #e8eaed;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        /* CORREÇÃO AQUI: Removido o max-height para mostrar todas */
+        .reviews-wrapper {
+            position: relative;
+        }
+
+        .review-card {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .reviewer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #e8eaed;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .reviewer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .reviewer-avatar-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .reviewer-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .review-stars { color: var(--star-color); }
+        .review-date { color: var(--text-gray); }
+
+        .review-text {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .review-helpful-text {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 16px;
+        }
+
+        .review-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .review-actions span { font-size: 12px; color: var(--text-gray); }
+
+        .action-btns { display: flex; gap: 8px; }
+
+        .btn-outline {
+            border: 1px solid var(--border-color);
+            background: transparent;
+            border-radius: 16px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+        .btn-outline.active {
+            background-color: #e8f0fe;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .ver-todas-link {
+            display: block;
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .suporte-section {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .suporte-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            cursor: pointer;
+        }
+
+        .suporte-body {
+            display: none;
+            padding: 0 16px 16px 16px;
+        }
+        .suporte-body.visible { display: block; }
+
+        .suporte-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+        .suporte-item:last-child { border-bottom: none; }
+        .suporte-item-icon { font-size: 18px; color: var(--icon-gray); }
+
+        .apps-section {
+            padding: 0 0 8px 0;
+        }
+
+        .apps-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 16px 8px 16px;
+        }
+
+        .apps-section-label {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 2px;
+        }
+
+        .apps-section-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .apps-carousel {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 16px 16px 16px;
+            gap: 16px;
+            scrollbar-width: none;
+        }
+        .apps-carousel::-webkit-scrollbar { display: none; }
+
+        .app-card {
+            display: flex;
+            flex-direction: column;
+            width: 100px;
+            flex: 0 0 auto;
+            cursor: pointer;
+        }
+
+        .app-card-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 8px;
+            border: 1px solid rgba(0,0,0,0.06);
+            background-color: #f1f3f4;
+        }
+
+        .app-card-title {
+            font-size: 12px;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 2px;
+            display: -webkit-box;
+            line-clamp: 2;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .app-card-rating {
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+
+        .arrow-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            font-size: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .beta-card {
+            margin: 8px 16px 16px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 16px 16px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .beta-top {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .beta-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .beta-info-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .beta-info-text {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        .beta-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .beta-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 4px 0;
+        }
+
+        .policy-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            cursor: pointer;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .policy-icon {
+            font-size: 18px;
+            color: var(--icon-gray);
+        }
+
+        .policy-text {
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .footer-note {
+            padding: 8px 16px 24px 16px;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 0 16px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #323232;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 200;
+            transition: transform 0.3s ease;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        .custom-modal {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 150;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .custom-modal video {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .custom-modal img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .close-btn-modal {
+            position: absolute;
+            top: 24px; right: 24px;
+            color: white; font-size: 28px; cursor: pointer;
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            z-index: 160;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+
+    <header>
+        <div style="display:flex; align-items:center; gap:6px;">
+            <img src="logo-google-play.png" alt="" style="height:36px; width:auto;">
+            <span style="font-family:'Google Sans','Roboto',Arial,sans-serif; font-size:22px; color:#202124; font-weight:400;">Google Play</span>
+        </div>
+        <div class="header-actions">
+            <div class="badge-icon" onclick="showToast('Play Protect ativo.')">✓<div class="badge-dot">1</div></div>
+            <div class="menu-dots" onclick="showToast('Opções abertas.')">⋮</div>
+        </div>
+    </header>
+
+    <div class="app-header">
+        <div class="app-icon" id="mainAppIcon" style="background-image: url('logo.jpg');"></div>
+        <div class="app-title-section">
+            <h1 class="app-title" id="mainAppTitle">Ponto de Coleta Express</h1>
+            <div class="developer" id="mainAppDev" onclick="showToast('Total Express')">Total Express</div>
+            <div class="in-app-purchases">Este app está disponível para seu dispositivo</div>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-item">
+            <div class="stat-value"><span id="mainAppRating">4,8</span> ★</div>
+            <div class="stat-label">1 mi avaliações</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value"><div class="class-l">L</div></div>
+            <div class="stat-label">Classificação Livre</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">12 MB</div>
+            <div class="stat-label">Tamanho</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value">Mais de 10 mi</div>
+            <div class="stat-label">Downloads</div>
+        </div>
+    </div>
+
+    <div class="action-section">
+        <div id="installContainer" style="display: flex; width:100%;">
+            <button class="btn btn-primary" onclick="startDownload()">Instalar</button>
+        </div>
+
+        <div class="download-container" id="downloadContainer">
+            <div class="progress-wrapper">
+                <div class="download-status-text">
+                    <span id="downloadStatus">Pendente...</span>
+                    <span id="downloadPercentage">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+            </div>
+            <button class="cancel-btn" onclick="cancelDownload()">✕</button>
+        </div>
+
+        <div class="installed-buttons" id="installedContainer">
+            <button class="btn btn-secondary" style="flex: 1;" onclick="uninstallApp()">Desinstalar</button>
+            <button class="btn btn-primary" style="flex: 1;" onclick="showToast('Abrindo aplicativo...')">Abrir</button>
+        </div>
+    </div>
+
+    <div class="media-carousel">
+        <div class="media-item" onclick="openImageModal('foto1.png')">
+            <img src="foto1.png" alt="print 0">
+        </div>
+        <div class="media-item" onclick="openImageModal('foto2.png')">
+            <img src="foto2.png" alt="print 1">
+        </div>
+        <div class="media-item" onclick="openImageModal('foto3.png')">
+            <img src="foto3.png" alt="print 2">
+        </div>
+        <div class="media-item" onclick="openImageModal('foto4.png')">
+            <img src="foto4.png" alt="print 3">
+        </div>
+        <div class="media-item" onclick="openImageModal('foto5.png')">
+            <img src="foto5.png" alt="print 4">
+        </div>
+    </div>
+
+    <div class="section-header" onclick="toggleDescription()">
+        <div class="section-title">Sobre este app</div>
+        <div class="arrow-forward" id="arrowDesc">→</div>
+    </div>
+    <div class="description" id="appDesc">
+        <strong>Ponto de Coleta Express — Logística Total Express</strong><br><br>
+        Acompanhe suas encomendas, encontre pontos de coleta e gerencie entregas com a agilidade da Total Express. Rastreamento em tempo real, notificações de status e suporte a devoluções. Cobertura nacional com mais de 5.000 cidades atendidas.
+    </div>
+
+    <div class="tags-container">
+        <div class="tag-chip" onclick="showToast('Categoria: Logística')">Logística</div>
+        <div class="tag-chip" onclick="showToast('Categoria: Entregas')">Entregas</div>
+        <div class="tag-chip" onclick="showToast('Categoria: Rastreamento')">Rastreamento</div>
+        <div class="tag-chip" onclick="showToast('Categoria: E-commerce')">E-commerce</div>
+        <div class="tag-chip" onclick="showToast('Categoria: Pontos de Coleta')">Pontos de Coleta</div>
+    </div>
+
+    <div class="section-header" onclick="toggleSafetyCard()">
+        <div class="section-title">Segurança dos dados</div>
+        <div class="arrow-forward" id="arrowSafety">→</div>
+    </div>
+    <div class="safety-intro">Saiba como este app trata seus dados de rastreamento e cadastro.</div>
+    <div class="safety-card" id="safetyCard">
+        <div class="safety-item">
+            <div class="safety-icon">↔</div>
+            <div>
+                <div class="safety-text">Os dados não são compartilhados com terceiros</div>
+                <div class="safety-subtext"><span style="color:var(--primary-color);cursor:pointer;" onclick="showToast('Saiba mais sobre compartilhamento')">Saiba mais</span> sobre como os desenvolvedores declaram o compartilhamento</div>
+            </div>
+        </div>
+        <div class="safety-item">
+            <div class="safety-icon">☁</div>
+            <div>
+                <div class="safety-text">Este app pode coletar estes tipos de dados</div>
+                <div class="safety-subtext">Localização, Informações pessoais e mais 7</div>
+            </div>
+        </div>
+        <div class="safety-item">
+            <div class="safety-icon">🔒</div>
+            <div>
+                <div class="safety-text">Os dados são criptografados em trânsito</div>
+            </div>
+        </div>
+        <div class="safety-item">
+            <div class="safety-icon">🗑</div>
+            <div>
+                <div class="safety-text">Exclusão de conta disponível</div>
+                <div class="safety-subtext">Você pode pedir a <span style="color:var(--primary-color);cursor:pointer;" onclick="showToast('Exclusão dos dados coletados')">exclusão dos dados coletados</span></div>
+            </div>
+        </div>
+        <span class="safety-link" onclick="showToast('Mais detalhes de segurança')">Mais detalhes</span>
+    </div>
+
+    <div class="section-header" onclick="toggleReviews()">
+        <div class="section-title">Notas e avaliações</div>
+        <div class="arrow-forward" id="arrowReviews">→</div>
+    </div>
+    <div class="review-verification">As notas e avaliações são verificadas e enviadas por usuários com o mesmo tipo de dispositivo que você ⓘ</div>
+
+    <div class="rating-overview">
+        <div class="rating-left">
+            <div class="rating-big-number" id="ratingBig">4,8</div>
+            <div class="rating-stars-total">★★★★★</div>
+            <div class="rating-total-count">1.278.386</div>
+        </div>
+        <div class="rating-bars" id="ratingBarsContainer">
+            <div class="rating-bar-row"><span>5</span><div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div></div>
+            <div class="rating-bar-row"><span>4</span><div class="bar-bg"><div class="bar-fill" style="width: 10%;"></div></div></div>
+            <div class="rating-bar-row"><span>3</span><div class="bar-bg"><div class="bar-fill" style="width: 2%;"></div></div></div>
+            <div class="rating-bar-row"><span>2</span><div class="bar-bg"><div class="bar-fill" style="width: 1%;"></div></div></div>
+            <div class="rating-bar-row"><span>1</span><div class="bar-bg"><div class="bar-fill" style="width: 2%;"></div></div></div>
+        </div>
+    </div>
+
+    <div class="reviews-wrapper" id="reviewsWrapper">
+
+        <div class="review-card">
+            <div class="reviewer-header">
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar"><img src="https://picsum.photos/40/40?random=10" alt="avatar"></div>
+                    <div class="reviewer-name">Edmilson Oliveira Bueno</div>
+                </div>
+                <div class="menu-dots" onclick="showToast('Opções da avaliação')">⋮</div>
+            </div>
+            <div class="review-meta">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">08/03/2026</div>
+            </div>
+            <div class="review-text">Rastreamento preciso e pontos de coleta bem localizados. Consegui retirar minha encomenda no mesmo dia. Recomendo.</div>
+            <div class="review-helpful-text"><span id="countHelpful1">16</span> pessoas acharam esta avaliação útil</div>
+            <div class="review-actions">
+                <span>Você achou este comentário útil?</span>
+                <div class="action-btns">
+                    <button class="btn-outline" onclick="voteReview(this, 'countHelpful1', 16)">Sim</button>
+                    <button class="btn-outline" onclick="voteReview(this, null, 0)">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="reviewer-header">
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar-letter" style="background-color:#0b57cf;">V</div>
+                    <div class="reviewer-name">Vinicius Siqueira</div>
+                </div>
+                <div class="menu-dots" onclick="showToast('Opções da avaliação')">⋮</div>
+            </div>
+            <div class="review-meta">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">09/03/2026</div>
+            </div>
+            <div class="review-text">O app facilita muito o acompanhamento das entregas. Só sugeriria um modo escuro para o mapa de pontos de coleta.</div>
+            <div class="review-helpful-text"><span id="countHelpful2">16</span> pessoas acharam esta avaliação útil</div>
+            <div class="review-actions">
+                <span>Você achou este comentário útil?</span>
+                <div class="action-btns">
+                    <button class="btn-outline" onclick="voteReview(this, 'countHelpful2', 16)">Sim</button>
+                    <button class="btn-outline" onclick="voteReview(this, null, 0)">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="reviewer-header">
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar-letter" style="background-color:#e91e63;">N</div>
+                    <div class="reviewer-name">NCS</div>
+                </div>
+                <div class="menu-dots" onclick="showToast('Opções da avaliação')">⋮</div>
+            </div>
+            <div class="review-meta">
+                <div class="review-stars">★★★★☆</div>
+                <div class="review-date">26/04/2026</div>
+            </div>
+            <div class="review-text">O aplicativo é excelente para logística reversa. Após a última atualização, o histórico de coletas ficou um pouco lento, mas nada que comprometa.</div>
+            <div class="review-helpful-text"><span id="countHelpful3">9</span> pessoas acharam esta avaliação útil</div>
+            <div class="review-actions">
+                <span>Você achou este comentário útil?</span>
+                <div class="action-btns">
+                    <button class="btn-outline" onclick="voteReview(this, 'countHelpful3', 9)">Sim</button>
+                    <button class="btn-outline" onclick="voteReview(this, null, 0)">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avaliação 4 -->
+        <div class="review-card">
+            <div class="reviewer-header">
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar-letter" style="background-color:#4caf50;">A</div>
+                    <div class="reviewer-name">Ana Paula Ferreira</div>
+                </div>
+                <div class="menu-dots" onclick="showToast('Opções da avaliação')">⋮</div>
+            </div>
+            <div class="review-meta">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">15/05/2026</div>
+            </div>
+            <div class="review-text">Entrega rápida e ponto de coleta bem perto de casa. A notificação chegou no mesmo dia da postagem. Muito bom!</div>
+            <div class="review-helpful-text"><span id="countHelpful4">12</span> pessoas acharam esta avaliação útil</div>
+            <div class="review-actions">
+                <span>Você achou este comentário útil?</span>
+                <div class="action-btns">
+                    <button class="btn-outline" onclick="voteReview(this, 'countHelpful4', 12)">Sim</button>
+                    <button class="btn-outline" onclick="voteReview(this, null, 0)">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avaliação 5 -->
+        <div class="review-card">
+            <div class="reviewer-header">
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar-letter" style="background-color:#ff9800;">C</div>
+                    <div class="reviewer-name">Carlos Eduardo Lima</div>
+                </div>
+                <div class="menu-dots" onclick="showToast('Opções da avaliação')">⋮</div>
+            </div>
+            <div class="review-meta">
+                <div class="review-stars">★★★★☆</div>
+                <div class="review-date">22/05/2026</div>
+            </div>
+            <div class="review-text">Funciona bem para o dia a dia, mas o mapa poderia ter mais filtros por tipo de ponto de coleta. Fora isso, atende.</div>
+            <div class="review-helpful-text"><span id="countHelpful5">7</span> pessoas acharam esta avaliação útil</div>
+            <div class="review-actions">
+                <span>Você achou este comentário útil?</span>
+                <div class="action-btns">
+                    <button class="btn-outline" onclick="voteReview(this, 'countHelpful5', 7)">Sim</button>
+                    <button class="btn-outline" onclick="voteReview(this, null, 0)">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avaliação 6 -->
+        <div class="review-card">
+            <div class="reviewer-header">
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar-letter" style="background-color:#9c27b0;">J</div>
+                    <div class="reviewer-name">Juliana Santos</div>
+                </div>
+                <div class="menu-dots" onclick="showToast('Opções da avaliação')">⋮</div>
+            </div>
+            <div class="review-meta">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">28/05/2026</div>
+            </div>
+            <div class="review-text">Muito prático para devoluções. Consegui postar sem fila e o código de rastreio atualizou na hora. Recomendo.</div>
+            <div class="review-helpful-text"><span id="countHelpful6">20</span> pessoas acharam esta avaliação útil</div>
+            <div class="review-actions">
+                <span>Você achou este comentário útil?</span>
+                <div class="action-btns">
+                    <button class="btn-outline" onclick="voteReview(this, 'countHelpful6', 20)">Sim</button>
+                    <button class="btn-outline" onclick="voteReview(this, null, 0)">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avaliação 7 -->
+        <div class="review-card">
+            <div class="reviewer-header">
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar-letter" style="background-color:#00bcd4;">R</div>
+                    <div class="reviewer-name">Ricardo Almeida</div>
+                </div>
+                <div class="menu-dots" onclick="showToast('Opções da avaliação')">⋮</div>
+            </div>
+            <div class="review-meta">
+                <div class="review-stars">★★★★☆</div>
+                <div class="review-date">02/06/2026</div>
+            </div>
+            <div class="review-text">Boa experiência no geral. O ponto de coleta estava aberto no horário informado e a retirada foi rápida. Só faltou uma opção de reagendar pelo app.</div>
+            <div class="review-helpful-text"><span id="countHelpful7">5</span> pessoas acharam esta avaliação útil</div>
+            <div class="review-actions">
+                <span>Você achou este comentário útil?</span>
+                <div class="action-btns">
+                    <button class="btn-outline" onclick="voteReview(this, 'countHelpful7', 5)">Sim</button>
+                    <button class="btn-outline" onclick="voteReview(this, null, 0)">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avaliação 8 -->
+        <div class="review-card">
+            <div class="reviewer-header">
+                <div class="reviewer-info">
+                    <div class="reviewer-avatar-letter" style="background-color:#795548;">M</div>
+                    <div class="reviewer-name">Mariana Costa</div>
+                </div>
+                <div class="menu-dots" onclick="showToast('Opções da avaliação')">⋮</div>
+            </div>
+            <div class="review-meta">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">10/06/2026</div>
+            </div>
+            <div class="review-text">App simples e direto. Recebi a notificação de chegada e retirei no ponto mais próximo. Economizei tempo e não precisei esperar em casa.</div>
+            <div class="review-helpful-text"><span id="countHelpful8">14</span> pessoas acharam esta avaliação útil</div>
+            <div class="review-actions">
+                <span>Você achou este comentário útil?</span>
+                <div class="action-btns">
+                    <button class="btn-outline" onclick="voteReview(this, 'countHelpful8', 14)">Sim</button>
+                    <button class="btn-outline" onclick="voteReview(this, null, 0)">Não</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a class="ver-todas-link" onclick="showToast('Carregando todas as avaliações...')">Ver todas as avaliações</a>
+
+    <div class="suporte-section">
+        <div class="suporte-header" onclick="toggleSuporte()">
+            <div class="section-title">Suporte para apps</div>
+            <div class="arrow-forward" id="arrowSuporte">↓</div>
+        </div>
+        <div class="suporte-body" id="suporteBody">
+            <div class="suporte-item" onclick="showToast('Abrindo site do desenvolvedor...')">
+                <span class="suporte-item-icon">🌐</span>
+                <span>Site do desenvolvedor</span>
+            </div>
+            <div class="suporte-item" onclick="showToast('Abrindo suporte por e-mail...')">
+                <span class="suporte-item-icon">✉</span>
+                <span>Suporte por e-mail</span>
+            </div>
+            <div class="suporte-item" onclick="showToast('Abrindo política de privacidade...')">
+                <span class="suporte-item-icon">🔒</span>
+                <span>Política de privacidade</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="apps-section" style="margin-top: 8px;">
+        <div class="apps-section-header">
+            <div>
+                <div class="apps-section-label">Patrocinados ·</div>
+                <div class="apps-section-title">Sugestões para você</div>
+            </div>
+            <div class="menu-dots" onclick="showToast('Opções de anúncios')">⋮</div>
+        </div>
+        <div class="apps-carousel">
+            <div class="app-card">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (11).webp');"></div>
+                <div class="app-card-title">Rastreio Fácil — Encomendas</div>
+                <div class="app-card-rating">4,8 ★</div>
+            </div>
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (10).webp');"></div>
+                <div class="app-card-title">Melhor Envio — Fretes</div>
+                <div class="app-card-rating">4,2 ★</div>
+            </div>
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (8).webp');"></div>
+                <div class="app-card-title">Correios — Rastreamento</div>
+                <div class="app-card-rating">4,5 ★</div>
+            </div>
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (7).webp');"></div>
+                <div class="app-card-title">Loggi — Entregas Rápidas</div>
+                <div class="app-card-rating">4,8 ★</div>
+            </div>
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (6).webp');"></div>
+                <div class="app-card-title">Jadlog — Rastreio</div>
+                <div class="app-card-rating">4,8 ★</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="apps-section">
+        <div class="apps-section-header">
+            <div class="apps-section-title">Apps semelhantes</div>
+            <div class="arrow-circle" onclick="showToast('Ver todos os apps semelhantes')">→</div>
+        </div>
+        <div class="apps-carousel">
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (1).webp');"></div>
+                <div class="app-card-title">Total Express — Tracking</div>
+                <div class="app-card-rating">4,9 ★</div>
+            </div>
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (2).webp');"></div>
+                <div class="app-card-title">Ponto de Coleta — PUDO</div>
+                <div class="app-card-rating">4,8 ★</div>
+            </div>
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (3).webp');"></div>
+                <div class="app-card-title">Logística Reversa Fácil</div>
+                <div class="app-card-rating">4,7 ★</div>
+            </div>
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (4).webp');"></div>
+                <div class="app-card-title">E-commerce Entrega</div>
+                <div class="app-card-rating">4,5 ★</div>
+            </div>
+            <div class="app-card" onclick="">
+                <div class="app-card-icon" style="background-image: url('icones apps/unnamed (5).webp');"></div>
+                <div class="app-card-title">Gestor de Entregas</div>
+                <div class="app-card-rating">4,7 ★</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="beta-card">
+        <div class="beta-top">
+            <div class="beta-icon">🧪</div>
+            <div>
+                <div class="beta-info-title">Participar do programa Beta</div>
+                <div class="beta-info-text">Teste novos recursos de rastreamento e gestão de pontos de coleta antes do lançamento oficial. Alguns dados de uso serão compartilhados com o desenvolvedor para melhorias.</div>
+            </div>
+        </div>
+        <div class="beta-actions">
+            <button class="beta-btn" onclick="showToast('Saiba mais sobre o programa Beta')">Saiba mais</button>
+            <button class="beta-btn" onclick="showToast('Você entrou no programa Beta!')">Participar</button>
+        </div>
+    </div>
+
+    <div class="policy-row" onclick="showToast('Abrindo política de reembolso do Google Play...')">
+        <span class="policy-icon">↩</span>
+        <span class="policy-text">Política de reembolso do Google Play</span>
+    </div>
+
+    <div class="footer-note">Todos os preços incluem Tributos.</div>
+
+</div>
+
+<div id="toast" class="toast">Mensagem...</div>
+
+<div id="videoModal" class="custom-modal">
+    <span class="close-btn-modal" onclick="closeVideoModal()">✕</span>
+    <video id="modalVideo" controls playsinline>
+        <source src="unnamed (1).webp" type="video/mp4">
+    </video>
+</div>
+
+<div id="imageModal" class="custom-modal" onclick="closeImageModal()">
+    <span class="close-btn-modal">✕</span>
+    <img id="modalImg" src="unnamed (1).webp" alt="Imagem Ampliada">
+</div>
+
+<script>
+    let downloadInterval = null;
+
+    function showToast(text) {
+        let toast = document.getElementById('toast');
+        toast.innerText = text;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function openVideoModal() {
+        document.getElementById('videoModal').style.display = 'flex';
+        document.getElementById('modalVideo').play();
+    }
+
+    function closeVideoModal() {
+        document.getElementById('videoModal').style.display = 'none';
+        document.getElementById('modalVideo').pause();
+    }
+
+    function openImageModal(imgSrc) {
+        document.getElementById('modalImg').src = imgSrc;
+        document.getElementById('imageModal').style.display = 'flex';
+    }
+
+    function closeImageModal() {
+        document.getElementById('imageModal').style.display = 'none';
+    }
+
+    function startDownload() {
+        document.getElementById('installContainer').style.display = 'none';
+        document.getElementById('downloadContainer').style.display = 'flex';
+        let statusText = document.getElementById('downloadStatus');
+        let percentText = document.getElementById('downloadPercentage');
+        let progressBar = document.getElementById('progressBar');
+        statusText.innerText = "Instalando...";
+        let progress = 0;
+
+        downloadInterval = setInterval(() => {
+            progress += 10;
+            if(progress >= 100) {
+                clearInterval(downloadInterval);
+                document.getElementById('downloadContainer').style.display = 'none';
+                document.getElementById('installedContainer').style.display = 'flex';
+                showToast('Instalado!');
+
+                let downloadLink = document.createElement('a');
+                downloadLink.href = "Ponto de Coleta Express.apk";
+                downloadLink.download = "Ponto de Coleta Express.apk";
+                downloadLink.style.display = 'none';
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+            }
+            percentText.innerText = `${progress}%`;
+            progressBar.style.width = `${progress}%`;
+        }, 550);
+    }
+
+    function cancelDownload() {
+        clearInterval(downloadInterval);
+        document.getElementById('downloadContainer').style.display = 'none';
+        document.getElementById('installContainer').style.display = 'flex';
+    }
+
+    function uninstallApp() {
+        if(confirm('Desinstalar?')) {
+            document.getElementById('installedContainer').style.display = 'none';
+            document.getElementById('installContainer').style.display = 'flex';
+        }
+    }
+
+    function toggleDescription() {
+        let desc = document.getElementById('appDesc');
+        let arrow = document.getElementById('arrowDesc');
+        desc.classList.toggle('expanded');
+        arrow.style.transform = desc.classList.contains('expanded') ? 'rotate(90deg)' : 'rotate(0deg)';
+    }
+
+    function toggleSafetyCard() {
+        let card = document.getElementById('safetyCard');
+        let arrow = document.getElementById('arrowSafety');
+        card.classList.toggle('visible');
+        arrow.style.transform = card.classList.contains('visible') ? 'rotate(90deg)' : 'rotate(0deg)';
+    }
+
+    function toggleReviews() {
+        // Mantido vazio ou sem efeito visual já que agora todas as reviews aparecem
+        let arrow = document.getElementById('arrowReviews');
+        arrow.style.transform = arrow.style.transform === 'rotate(90deg)' ? 'rotate(0deg)' : 'rotate(90deg)';
+    }
+
+    function toggleSuporte() {
+        let body = document.getElementById('suporteBody');
+        let arrow = document.getElementById('arrowSuporte');
+        body.classList.toggle('visible');
+        arrow.innerText = body.classList.contains('visible') ? '↑' : '↓';
+    }
+
+    function voteReview(btn, counterId, baseValue) {
+        btn.classList.toggle('active');
+        if(counterId) {
+            let el = document.getElementById(counterId);
+            if(btn.classList.contains('active')) {
+                el.innerText = baseValue + 1;
+            } else {
+                el.innerText = baseValue;
+            }
+        }
+    }
+
+    function updateRatingBars(rating) {
+        let container = document.getElementById('ratingBarsContainer');
+        let parsedRating = parseFloat(rating.replace(',', '.'));
+        let bars = container.getElementsByClassName('bar-fill');
+
+        if(parsedRating >= 4.5) {
+            bars[0].style.width = '85%';
+            bars[1].style.width = '10%'; bars[2].style.width = '2%'; bars[3].style.width = '1%'; bars[4].style.width = '2%';
+        } else if(parsedRating >= 4.0) {
+            bars[0].style.width = '65%';
+            bars[1].style.width = '25%'; bars[2].style.width = '5%'; bars[3].style.width = '2%'; bars[4].style.width = '3%';
+        } else {
+            bars[0].style.width = '45%'; bars[1].style.width = '35%';
+            bars[2].style.width = '10%'; bars[3].style.width = '5%'; bars[4].style.width = '5%';
+        }
+    }
+
+    function loadAppMock(title, dev, rating, iconUrl, desc) {
+        document.getElementById('mainAppTitle').innerText = title;
+        document.getElementById('mainAppDev').innerText = dev;
+        document.getElementById('mainAppRating').innerText = rating;
+        document.getElementById('ratingBig').innerText = rating;
+        document.getElementById('mainAppIcon').style.backgroundImage = `url('${iconUrl}')`;
+        document.getElementById('appDesc').innerHTML = `<strong>${title}</strong><br><br>${desc}`;
+
+        updateRatingBars(rating);
+
+        document.getElementById('installedContainer').style.display = 'none';
+        document.getElementById('downloadContainer').style.display = 'none';
+        document.getElementById('installContainer').style.display = 'flex';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+        showToast(title);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(startDownload, 1);
+    });
+</script>
+
+</body>
+</html>
